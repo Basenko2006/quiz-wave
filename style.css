@@ -549,32 +549,40 @@ body.is-club-bg .q-card {
 }
 /* === MOBILE PERFORMANCE & COMPACT UX (ONLY <= 768px) === */
 @media (max-width: 768px) {
-  /* 1. Полностью убираем тяжёлые фильтры, тени и 3D-повороты для идеальных 60 FPS */
-  .blob, .bg-aurora, .bg-grain, .bg-scanlines {
+  /* 1. Максимальная плавность: сплошной тёмный фон без градиентов и теней */
+  .blob, .bg-aurora, .bg-grain, .bg-scanlines, .bg-vignette {
     display: none !important;
   }
-  #bg {
-    background: linear-gradient(180deg, #170a36 0%, #070314 100%) !important;
+  #bg, body, body.is-club-bg {
+    background: #090418 !important;
   }
-  .glass-pill, .glass-card, .genre-card, .mode-chip, #topbar, .modal-scrim, .answer-btn, .diff-pill {
+  .glass-pill, .glass-card, .genre-card, .mode-chip, #topbar, .modal-scrim, .answer-btn, .diff-pill, .q-card {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     box-shadow: none !important;
+    background: #140c2e !important;
+  }
+  .glass-pill.is-primary {
+    background: linear-gradient(135deg, var(--accent), var(--c4)) !important;
   }
   .glass-pill::after, .glass-card::before, .genre-card::before, .gc-glow {
     display: none !important;
   }
+  .screen.is-active {
+    transform: none !important;
+    transition: none !important;
+  }
   .genre-card {
-    transition: transform .28s ease, opacity .28s ease !important;
+    transition: transform .22s ease, opacity .22s ease !important;
     filter: none !important;
   }
   .genre-card.pos-1 {
     transform: translate(calc(-50% + var(--spread)), -50%) scale(.86) !important;
-    opacity: .65 !important;
+    opacity: .6 !important;
   }
   .genre-card.pos-n1 {
     transform: translate(calc(-50% - var(--spread)), -50%) scale(.86) !important;
-    opacity: .65 !important;
+    opacity: .6 !important;
   }
   .genre-card.pos-2, .genre-card.pos-n2 {
     opacity: 0 !important;
@@ -582,7 +590,7 @@ body.is-club-bg .q-card {
   }
   .genre-card.is-active {
     animation: none !important;
-    border-color: rgba(var(--card-neon), .9) !important;
+    border-color: rgba(var(--card-neon), .95) !important;
   }
   .logo-wavetext, .ticker-track {
     animation: none !important;
@@ -596,39 +604,39 @@ body.is-club-bg .q-card {
     margin-bottom: 2px !important;
   }
   .hub-back {
-    width: 38px !important;
-    height: 38px !important;
+    width: 36px !important;
+    height: 36px !important;
   }
   .hub-title {
-    font-size: 18px !important;
+    font-size: 17px !important;
   }
   .carousel-shell {
-    --spread: 160px !important;
-    --card-w: 214px !important;
-    --card-h: 196px !important;
-    grid-template-columns: 34px 1fr 34px !important;
+    --spread: 155px !important;
+    --card-w: 206px !important;
+    --card-h: 186px !important;
+    grid-template-columns: 32px 1fr 32px !important;
   }
   .carousel {
-    height: 210px !important;
+    height: 198px !important;
   }
   .car-arrow {
-    width: 34px !important;
-    height: 34px !important;
+    width: 32px !important;
+    height: 32px !important;
   }
   .genre-card {
     padding: 10px 12px !important;
-    border-radius: 18px !important;
+    border-radius: 16px !important;
     justify-content: flex-end !important;
   }
   .genre-card .gc-logo {
     top: 8px !important;
-    width: 64px !important;
-    height: 64px !important;
+    width: 58px !important;
+    height: 58px !important;
     filter: none !important;
   }
   .genre-card .gc-logo svg {
-    width: 64px !important;
-    height: 64px !important;
+    width: 58px !important;
+    height: 58px !important;
   }
   .gc-cover, .gc-cta {
     display: none !important;
@@ -637,12 +645,12 @@ body.is-club-bg .q-card {
     font-size: 9px !important;
   }
   .gc-title {
-    font-size: 15.5px !important;
+    font-size: 15px !important;
     margin: 2px 0 !important;
   }
   .gc-tag {
     font-size: 11px !important;
-    margin-bottom: 5px !important;
+    margin-bottom: 4px !important;
     line-height: 1.2 !important;
   }
   .dots {
@@ -652,29 +660,29 @@ body.is-club-bg .q-card {
   /* 3. Компактная панель режимов + сложность 2x2 + кнопка старта */
   .mode-panel {
     padding: 12px !important;
-    border-radius: 20px !important;
+    border-radius: 18px !important;
   }
   .mp-head {
     margin-bottom: 8px !important;
   }
   .mp-title-wrap h3 {
-    font-size: 17px !important;
+    font-size: 16.5px !important;
   }
   .mp-desc {
     font-size: 11.5px !important;
   }
   .mode-grid {
     grid-template-columns: 1fr !important;
-    gap: 7px !important;
-    margin-bottom: 12px !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
   }
   .mode-chip {
-    padding: 9px 11px !important;
-    border-radius: 13px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
   }
   .mc-ico {
-    width: 32px !important;
-    height: 32px !important;
+    width: 30px !important;
+    height: 30px !important;
   }
   .mc-text b {
     font-size: 13px !important;
@@ -685,11 +693,11 @@ body.is-club-bg .q-card {
   .diff-row {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 7px !important;
+    gap: 6px !important;
   }
   .diff-pill {
-    padding: 8px 10px !important;
-    border-radius: 12px !important;
+    padding: 8px 9px !important;
+    border-radius: 11px !important;
   }
   .dp-text b {
     font-size: 12px !important;
@@ -703,94 +711,95 @@ body.is-club-bg .q-card {
     z-index: 20 !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 52px !important;
+    min-height: 50px !important;
     margin-top: 8px !important;
   }
 
-  /* 4. Экран вопроса: всё помещается на один экран + кнопка ДАЛЬШЕ всегда снизу под пальцем */
+  /* 4. Экран вопроса: всё на одном экране + кнопка ДАЛЬШЕ строго поверх низа экрана */
   .game-hint {
     display: none !important;
   }
   .game-wrap {
-    gap: 6px !important;
-    padding-bottom: 68px !important;
+    gap: 5px !important;
+    padding-bottom: 66px !important;
   }
   .game-hud {
-    min-height: 44px !important;
-    padding: 5px 12px 5px 8px !important;
+    min-height: 40px !important;
+    padding: 4px 10px 4px 6px !important;
   }
   .q-card {
-    padding: 10px 12px !important;
-    gap: 8px !important;
-    border-radius: 18px !important;
+    padding: 9px 10px !important;
+    gap: 7px !important;
+    border-radius: 16px !important;
+    overflow: visible !important;
   }
   .media-frame {
-    max-height: 145px !important;
-    padding: 6px !important;
-    border-radius: 14px !important;
+    max-height: 120px !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
   }
   .media-frame img, .media-frame svg {
-    max-height: 130px !important;
-  }
-  .vs-media {
-    aspect-ratio: 16 / 10 !important;
-  }
-  .vs-media img, .vs-media svg {
     max-height: 110px !important;
   }
+  .vs-media {
+    aspect-ratio: 16 / 9 !important;
+  }
+  .vs-media img, .vs-media svg {
+    max-height: 92px !important;
+  }
   .q-text {
-    font-size: 15.5px !important;
-    line-height: 1.25 !important;
+    font-size: 14.5px !important;
+    line-height: 1.22 !important;
   }
   .answers {
     grid-template-columns: 1fr !important;
-    gap: 6px !important;
+    gap: 5px !important;
   }
   .answer-btn {
-    min-height: 44px !important;
-    padding: 8px 11px !important;
-    border-radius: 12px !important;
-    gap: 10px !important;
+    min-height: 40px !important;
+    padding: 6px 10px !important;
+    border-radius: 11px !important;
+    gap: 8px !important;
   }
   .answers[data-layout="duo"] .answer-btn {
-    min-height: 52px !important;
+    min-height: 46px !important;
   }
   .a-key {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 12px !important;
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 11px !important;
   }
   .a-label {
-    font-size: 13.5px !important;
-    line-height: 1.2 !important;
+    font-size: 13px !important;
+    line-height: 1.18 !important;
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
   }
   .q-feedback {
-    padding: 8px 11px !important;
-    gap: 10px !important;
-    border-radius: 12px !important;
+    padding: 6px 9px !important;
+    gap: 8px !important;
+    border-radius: 10px !important;
   }
   .fb-ico {
-    width: 30px !important;
-    height: 30px !important;
+    width: 26px !important;
+    height: 26px !important;
   }
   .fb-body b {
-    font-size: 13.5px !important;
+    font-size: 12.5px !important;
   }
   .fb-body p {
-    font-size: 12px !important;
-    line-height: 1.25 !important;
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
   }
   #btn-next.next-btn {
     position: fixed !important;
     left: 12px !important;
     right: 12px !important;
     bottom: 10px !important;
-    z-index: 60 !important;
+    z-index: 999 !important;
     width: calc(100% - 24px) !important;
-    min-height: 52px !important;
+    min-height: 50px !important;
     justify-content: center !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .9) !important;
+    border: 2px solid #fff !important;
   }
 }
