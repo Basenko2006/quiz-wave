@@ -555,7 +555,11 @@ body.is-club-bg .q-card {
   }
     #bg, body, body.is-club-bg {
     background: linear-gradient(180deg, #2b0c66 0%, #140736 45%, #080316 100%) !important;
+  }  #bg, body, body.is-club-bg {
+    background: #1b0745 !important;
+    background-image: linear-gradient(180deg, #320d75 0%, #160738 50%, #080316 100%) !important;
   }
+
 
   
   .glass-pill, .glass-card, .genre-card, .mode-chip, #topbar, .modal-scrim, .answer-btn, .diff-pill, .q-card {
