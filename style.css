@@ -553,9 +553,11 @@ body.is-club-bg .q-card {
   .blob, .bg-aurora, .bg-grain, .bg-scanlines, .bg-vignette {
     display: none !important;
   }
-  #bg, body, body.is-club-bg {
-    background: #090418 !important;
+    #bg, body, body.is-club-bg {
+    background: linear-gradient(180deg, #2b0c66 0%, #140736 45%, #080316 100%) !important;
   }
+
+  
   .glass-pill, .glass-card, .genre-card, .mode-chip, #topbar, .modal-scrim, .answer-btn, .diff-pill, .q-card {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
