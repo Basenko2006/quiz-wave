@@ -549,182 +549,248 @@ body.is-club-bg .q-card {
 }
 /* === MOBILE PERFORMANCE & COMPACT UX (ONLY <= 768px) === */
 @media (max-width: 768px) {
-  /* 1. Отключаем тяжёлое размытие и фоновую анимацию для плавных 60 FPS */
+  /* 1. Полностью убираем тяжёлые фильтры, тени и 3D-повороты для идеальных 60 FPS */
   .blob, .bg-aurora, .bg-grain, .bg-scanlines {
     display: none !important;
   }
   #bg {
-    background: radial-gradient(120% 90% at 50% 0%, #1c0c3d 0%, #070314 70%) !important;
+    background: linear-gradient(180deg, #170a36 0%, #070314 100%) !important;
   }
-  .glass-pill, .glass-card, .genre-card, .mode-chip, #topbar, .modal-scrim {
+  .glass-pill, .glass-card, .genre-card, .mode-chip, #topbar, .modal-scrim, .answer-btn, .diff-pill {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+    box-shadow: none !important;
   }
-  .glass-pill::after, .glass-card::before {
+  .glass-pill::after, .glass-card::before, .genre-card::before, .gc-glow {
     display: none !important;
+  }
+  .genre-card {
+    transition: transform .28s ease, opacity .28s ease !important;
+    filter: none !important;
+  }
+  .genre-card.pos-1 {
+    transform: translate(calc(-50% + var(--spread)), -50%) scale(.86) !important;
+    opacity: .65 !important;
+  }
+  .genre-card.pos-n1 {
+    transform: translate(calc(-50% - var(--spread)), -50%) scale(.86) !important;
+    opacity: .65 !important;
+  }
+  .genre-card.pos-2, .genre-card.pos-n2 {
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   .genre-card.is-active {
     animation: none !important;
-    box-shadow: 0 12px 32px -10px rgba(var(--card-neon), .55), inset 0 0 16px rgba(var(--card-neon), .18) !important;
+    border-color: rgba(var(--card-neon), .9) !important;
   }
   .logo-wavetext, .ticker-track {
     animation: none !important;
   }
 
-  /* 2. Компактная карусель жанров, чтобы режимы были видны сразу */
+  /* 2. Компактная карусель жанров */
   .screen {
-    padding: 10px 12px 16px !important;
+    padding: 8px 10px 14px !important;
   }
   .hub-head {
     margin-bottom: 2px !important;
   }
   .hub-back {
-    width: 40px !important;
-    height: 40px !important;
+    width: 38px !important;
+    height: 38px !important;
   }
   .hub-title {
-    font-size: 19px !important;
+    font-size: 18px !important;
   }
   .carousel-shell {
-    --spread: 165px !important;
-    --card-w: 220px !important;
-    --card-h: 215px !important;
+    --spread: 160px !important;
+    --card-w: 214px !important;
+    --card-h: 196px !important;
     grid-template-columns: 34px 1fr 34px !important;
   }
   .carousel {
-    height: 232px !important;
+    height: 210px !important;
   }
   .car-arrow {
     width: 34px !important;
     height: 34px !important;
   }
   .genre-card {
-    padding: 12px 14px !important;
-    border-radius: 20px !important;
+    padding: 10px 12px !important;
+    border-radius: 18px !important;
     justify-content: flex-end !important;
   }
   .genre-card .gc-logo {
-    top: 10px !important;
-    width: 72px !important;
-    height: 72px !important;
+    top: 8px !important;
+    width: 64px !important;
+    height: 64px !important;
     filter: none !important;
   }
   .genre-card .gc-logo svg {
-    width: 72px !important;
-    height: 72px !important;
+    width: 64px !important;
+    height: 64px !important;
   }
-  .gc-cover {
+  .gc-cover, .gc-cta {
     display: none !important;
   }
   .gc-kicker {
     font-size: 9px !important;
   }
   .gc-title {
-    font-size: 16px !important;
+    font-size: 15.5px !important;
     margin: 2px 0 !important;
   }
   .gc-tag {
-    font-size: 11.5px !important;
-    margin-bottom: 6px !important;
-    line-height: 1.25 !important;
-  }
-  .gc-cta {
-    display: none !important;
+    font-size: 11px !important;
+    margin-bottom: 5px !important;
+    line-height: 1.2 !important;
   }
   .dots {
-    margin: 2px 0 10px !important;
+    margin: 2px 0 8px !important;
   }
 
-  /* 3. Компактная панель режимов + сложность 2x2 + закреплённая кнопка старта */
+  /* 3. Компактная панель режимов + сложность 2x2 + кнопка старта */
   .mode-panel {
-    padding: 14px 14px 12px !important;
-    border-radius: 22px !important;
+    padding: 12px !important;
+    border-radius: 20px !important;
   }
   .mp-head {
-    margin-bottom: 10px !important;
+    margin-bottom: 8px !important;
   }
   .mp-title-wrap h3 {
-    font-size: 18px !important;
+    font-size: 17px !important;
   }
   .mp-desc {
-    font-size: 12px !important;
+    font-size: 11.5px !important;
   }
   .mode-grid {
     grid-template-columns: 1fr !important;
-    gap: 8px !important;
-    margin-bottom: 14px !important;
+    gap: 7px !important;
+    margin-bottom: 12px !important;
   }
   .mode-chip {
-    padding: 10px 12px !important;
-    border-radius: 14px !important;
+    padding: 9px 11px !important;
+    border-radius: 13px !important;
   }
   .mc-ico {
-    width: 34px !important;
-    height: 34px !important;
+    width: 32px !important;
+    height: 32px !important;
   }
   .mc-text b {
-    font-size: 13.5px !important;
+    font-size: 13px !important;
   }
   .mc-text small {
-    font-size: 11px !important;
+    font-size: 10.5px !important;
   }
   .diff-row {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
+    gap: 7px !important;
   }
   .diff-pill {
-    padding: 9px 10px !important;
-    border-radius: 13px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
   }
   .dp-text b {
-    font-size: 12.5px !important;
+    font-size: 12px !important;
   }
   .dp-text small {
-    font-size: 10.5px !important;
+    font-size: 10px !important;
   }
   .play-cta {
     position: sticky !important;
-    bottom: 6px !important;
+    bottom: 4px !important;
     z-index: 20 !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 56px !important;
+    min-height: 52px !important;
     margin-top: 8px !important;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, .85), 0 0 22px -4px var(--accent) !important;
   }
 
-  /* 4. Экран вопроса: без обрезания длинных слов и без лишней подсказки */
+  /* 4. Экран вопроса: всё помещается на один экран + кнопка ДАЛЬШЕ всегда снизу под пальцем */
   .game-hint {
     display: none !important;
   }
+  .game-wrap {
+    gap: 6px !important;
+    padding-bottom: 68px !important;
+  }
+  .game-hud {
+    min-height: 44px !important;
+    padding: 5px 12px 5px 8px !important;
+  }
   .q-card {
-    padding: 14px !important;
-    gap: 12px !important;
-    border-radius: 22px !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: 18px !important;
   }
   .media-frame {
-    max-height: 190px !important;
+    max-height: 145px !important;
+    padding: 6px !important;
+    border-radius: 14px !important;
   }
   .media-frame img, .media-frame svg {
-    max-height: 170px !important;
+    max-height: 130px !important;
+  }
+  .vs-media {
+    aspect-ratio: 16 / 10 !important;
+  }
+  .vs-media img, .vs-media svg {
+    max-height: 110px !important;
   }
   .q-text {
-    font-size: 17px !important;
-    line-height: 1.3 !important;
+    font-size: 15.5px !important;
+    line-height: 1.25 !important;
   }
   .answers {
     grid-template-columns: 1fr !important;
-    gap: 8px !important;
+    gap: 6px !important;
   }
   .answer-btn {
+    min-height: 44px !important;
+    padding: 8px 11px !important;
+    border-radius: 12px !important;
+    gap: 10px !important;
+  }
+  .answers[data-layout="duo"] .answer-btn {
     min-height: 52px !important;
-    padding: 10px 12px !important;
-    border-radius: 14px !important;
+  }
+  .a-key {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 12px !important;
   }
   .a-label {
-    font-size: 14.5px !important;
+    font-size: 13.5px !important;
+    line-height: 1.2 !important;
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
+  }
+  .q-feedback {
+    padding: 8px 11px !important;
+    gap: 10px !important;
+    border-radius: 12px !important;
+  }
+  .fb-ico {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .fb-body b {
+    font-size: 13.5px !important;
+  }
+  .fb-body p {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+  #btn-next.next-btn {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 10px !important;
+    z-index: 60 !important;
+    width: calc(100% - 24px) !important;
+    min-height: 52px !important;
+    justify-content: center !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .9) !important;
   }
 }
