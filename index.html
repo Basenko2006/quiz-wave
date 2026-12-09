@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060312">
+  <meta name="description" content="QUIZ WAVE — большой браузерный квиз: 6 жанров, дуэли, рейтинг и достижения.">
+  <title>QUIZ WAVE — большой браузерный квиз</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8ff2e'/%3E%3Cpath d='M36 8 16 36h12l-4 20 24-30H34l2-18z' fill='%23090518'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-genre="base" data-screen="menu">
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="grad-volt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8ff2e"/><stop offset="1" stop-color="#00d5ff"/></linearGradient></defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="7" cy="18" r="2.4" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 14H10l-1 8 9.5-12H13l1-8Z" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/></g></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" stroke="none"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4h11l-2.6 3.5L16 11H5"/></g></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.6 2.6-1.4 4.2h-4.4l-1.4-4.2L12 8.2ZM12 8.2V3.2M15.6 10.8l4.6-1.5M14.2 15l2.9 4M9.8 15l-2.9 4M8.4 10.8 3.8 9.3"/></g></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></g></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5l2 6.6 6.6 2-6.6 2-2 6.6-2-6.6-6.6-2 6.6-2 2-6.6Z" fill="currentColor"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15Z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5h11a4.6 4.6 0 0 1 4.5 5.5l-.7 3.2a2.7 2.7 0 0 1-4.6 1.3L14.6 16H9.4l-2.1 2.5a2.7 2.7 0 0 1-4.6-1.3l-.7-3.2a4.6 4.6 0 0 1 4.5-5.5Z"/><path d="M8 11v4M6 13h4"/><circle cx="15.6" cy="11.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.8" r="1.15" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2.5s5.5 5 5.5 9.7a5.5 5.5 0 0 1-11 0c0-2.1 1-3.8 2.2-5 .1 1.6.9 2.7 2.1 2.8-.6-2.6-.1-5.3 1.2-7.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 8 11.5l4-6 4 6 4.5-3-1.5 10h-14l-1.5-10Z"/><path d="M6 21h12"/></g></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-2.6 6h-2.8L8 3Z"/><circle cx="12" cy="15" r="5.5"/><path d="M12 12.6l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.7l2-.3.9-1.8Z" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></g></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2.5" y="8" width="17" height="8" rx="2.5"/><path d="M22 11v2"/><path d="M6 11v2M9.5 11v2" opacity=".55"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.1l6.1-.7L12 2.8Z" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l14.5 14.5M20 4 5.5 18.5"/><path d="M15.5 18.5l3-3M8.5 18.5l-3-3M17 20l3-3M7 20l-3-3"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7.5 8 7.5v8.5a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19.5V11Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 20v-7M11 20V5M17 20v-10M3 20h18"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7 2.8v6c0 4.6-3 7.7-7 9.4-4-1.7-7-4.8-7-9.4v-6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></g></symbol>
+    <symbol id="logo-fake" viewBox="0 0 80 80"><g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18c0-3 4-5 15-5s15 2 15 5v18c0 11-7 19-15 21-8-2-15-10-15-21V18Z"/><path d="M38 25c0-3 4-5 15-5s15 2 15 5v18c0 11-7 19-15 21-8-2-15-10-15-21V25Z"/><path d="M20 27c1.5-1.5 3.5-1.5 5 0M29 27c1.5-1.5 3.5-1.5 5 0M21 37c3.5 3.5 8.5 3.5 12 0" fill="none"/><path d="M46 35l4-2M60 35l-4-2M47 47c3.5-3 8.5-3 12 0" fill="none"/></g></symbol>
+    <symbol id="logo-sport" viewBox="0 0 80 80"><g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14l42 46c2 2 5 2 8 0l2-2M64 14L22 60c-2 2-5 2-8 0l-2-2" fill="none"/><circle cx="40" cy="30" r="14"/><path d="M40 23l6.5 4.7-2.5 7.6h-8l-2.5-7.6L40 23Z"/><rect x="33" y="57" width="14" height="5" rx="2.5"/></g></symbol>
+    <symbol id="logo-cinema" viewBox="0 0 80 80"><g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="32" width="52" height="32" rx="5"/><path d="M14 32l50-14 2.5 9-50 14Z"/><path d="M25 29l4 9M39 25l4 9M53 21l4 9" fill="none"/><path d="M36 42v12l11-6-11-6Z" fill="currentColor" fill-opacity="0.35"/></g></symbol>
+    <symbol id="logo-anime" viewBox="0 0 80 80"><g fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 51C36 42 50 28 64 13l-2 6C50 33 38 45 26 54Z"/><path d="M57 51C44 42 30 28 16 13l2 6C30 33 42 45 54 54Z"/><ellipse cx="24.5" cy="52.5" rx="5.5" ry="2.5" transform="rotate(-45 24.5 52.5)"/><ellipse cx="55.5" cy="52.5" rx="5.5" ry="2.5" transform="rotate(45 55.5 52.5)"/><path d="M22 55l-8 8 3 3 8-8M58 55l8 8-3 3-8-8" fill="none"/><path d="M40 15c2 3 0 6-2 6s-2-3 2-6ZM13 36c3 1 4 4 2 5s-4-1-2-5ZM67 36c-3 1-4 4-2 5s4-1 2-5Z"/></g></symbol>
+    <symbol id="logo-games" viewBox="0 0 80 80"><g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 28h36a14 14 0 0 1 13.6 17l-2.2 10a8 8 0 0 1-13.8 3.8L49 51H31l-6.6 7.8a8 8 0 0 1-13.8-3.8l-2.2-10A14 14 0 0 1 22 28Z"/><path d="M26 36v10M21 41h10" fill="none"/><circle cx="51" cy="37" r="2.3" fill="currentColor" fill-opacity="0.5"/><circle cx="57" cy="42" r="2.3" fill="currentColor" fill-opacity="0.5"/><circle cx="45" cy="42" r="2.3" fill="currentColor" fill-opacity="0.5"/><circle cx="51" cy="47" r="2.3" fill="currentColor" fill-opacity="0.5"/></g></symbol>
+    <symbol id="logo-history" viewBox="0 0 80 80"><g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="28" r="15"/><ellipse cx="52" cy="28" rx="6.5" ry="15" fill="none"/><path d="M38 28h28" fill="none"/><path d="M12 42l20-12 20 12H12Z"/><path d="M16 42v18M23 42v18M31 42v18M39 42v18M46 42v18" fill="none"/><path d="M10 60h44v5H10Z"/></g></symbol>
+  </svg>
+  <div id="bg" aria-hidden="true">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div>
+    <div class="bg-aurora"></div><div class="bg-scanlines"></div><div class="bg-grain"></div><div class="bg-vignette"></div>
+  </div>
+  <header id="topbar">
+    <div class="tb-left">
+      <div class="tb-logo" aria-label="QUIZ WAVE">QW</div>
+      <div class="rank-chip glass-pill" id="rank-chip">
+        <svg class="rank-ico"><use href="#i-shield"/></svg>
+        <div class="rank-meta"><b id="rank-name">Новичок I</b><div class="rank-bar"><i id="rank-fill" style="--p:0%"></i></div></div>
+        <div class="rp"><b id="rp-value">0</b><span>RP</span></div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div id="energy-bar" class="energy">
+        <span class="energy-cell is-full"><svg class="ec-bolt"><use href="#i-bolt"/></svg></span>
+        <span class="energy-cell is-full"><svg class="ec-bolt"><use href="#i-bolt"/></svg></span>
+        <span class="energy-cell is-full"><svg class="ec-bolt"><use href="#i-bolt"/></svg></span>
+        <span class="energy-count" id="energy-count">3/3</span>
+      </div>
+      <button id="btn-ad-energy" class="glass-pill tb-btn" type="button"><svg class="tb-ico"><use href="#i-ad"/></svg><span class="tb-btn-label">+1 заряд</span></button>
+      <button id="btn-sound" class="glass-pill tb-btn icon-only" type="button" aria-pressed="true">
+        <svg class="tb-ico ico-on"><use href="#i-sound"/></svg><svg class="tb-ico ico-off"><use href="#i-mute"/></svg><span class="sound-dot"></span>
+      </button>
+    </div>
+  </header>
+  <div id="duel-banner" class="duel-banner glass-pill is-hidden" role="status">
+    <svg class="db-ico"><use href="#i-swords"/></svg>
+    <span id="duel-banner-text"></span>
+    <button id="btn-duel-accept" class="mini-cta" type="button">ПРИНЯТЬ</button>
+    <button id="btn-duel-dismiss" class="db-x" type="button"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <main id="app">
+    <section id="screen-menu" class="screen is-active">
+      <div class="menu-layout">
+        <div class="menu-core">
+          <div class="logo">
+            <span class="logo-spark s1"></span><span class="logo-spark s2"></span><span class="logo-spark s3"></span>
+            <h1 class="logo-title"><span class="logo-quiz">QUIZ</span><span class="logo-wavetext">WAVE</span></h1>
+            <p class="logo-sub">БОЛЬШОЙ БРАУЗЕРНЫЙ КВИЗ</p>
+          </div>
+          <nav class="menu-nav">
+            <button id="btn-start" class="glass-pill menu-pill is-primary" type="button">
+              <span class="mp-ico"><svg><use href="#i-play"/></svg></span>
+              <span class="mp-text"><b>НАЧАТЬ</b><small>6 жанров • 22 режима • дуэли</small></span>
+              <svg class="mp-chev"><use href="#i-chev-r"/></svg>
+            </button>
+            <button id="btn-settings" class="glass-pill menu-pill" type="button">
+              <span class="mp-ico ico-cyan"><svg><use href="#i-settings"/></svg></span>
+              <span class="mp-text"><b>НАСТРОЙКИ</b><small>звук • музыка • язык</small></span>
+              <svg class="mp-chev"><use href="#i-chev-r"/></svg>
+            </button>
+            <button id="btn-profile" class="glass-pill menu-pill" type="button">
+              <span class="mp-ico ico-magenta"><svg><use href="#i-trophy"/></svg></span>
+              <span class="mp-text"><b>ПРОФИЛЬ И РЕЙТИНГ</b><small>ранг • достижения • топ игроков</small></span>
+              <svg class="mp-chev"><use href="#i-chev-r"/></svg>
+            </button>
+          </nav>
+          <div class="menu-foot"><span class="chip">Яндекс Игры</span><span class="chip">VK Игры</span><span class="chip">Web</span></div>
+        </div>
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>НОВЫЙ СЕЗОН СТАРТОВАЛ</span><i>///</i><span>РЕЖИМ: НЕЙРОСЕТЬ ИЛИ РЕАЛ</span><i>///</i><span>КХЛ И НХЛ УЖЕ В СПОРТЕ</span><i>///</i><span>ЛИГА ОБНОВЛЕНА — ЗАБЕРИ ТОП-1</span><i>///</i><span>БРОСАЙ ВЫЗОВ ДРУГУ ПОСЛЕ РАУНДА</span><i>///</i>
+            <span>НОВЫЙ СЕЗОН СТАРТОВАЛ</span><i>///</i><span>РЕЖИМ: НЕЙРОСЕТЬ ИЛИ РЕАЛ</span><i>///</i><span>КХЛ И НХЛ УЖЕ В СПОРТЕ</span><i>///</i><span>ЛИГА ОБНОВЛЕНА — ЗАБЕРИ ТОП-1</span><i>///</i><span>БРОСАЙ ВЫЗОВ ДРУГУ ПОСЛЕ РАУНДА</span><i>///</i>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="screen-hub" class="screen">
+      <div class="hub-head">
+        <button id="btn-hub-back" class="glass-pill icon-only hub-back" type="button"><svg><use href="#i-back"/></svg></button>
+        <h2 class="hub-title">ВЫБЕРИ ЖАНР</h2>
+        <span class="hub-hint chip">колесо • стрелки • свайп</span>
+      </div>
+      <div class="carousel-shell">
+        <button id="carousel-prev" class="glass-pill icon-only car-arrow" type="button"><svg><use href="#i-back"/></svg></button>
+        <div id="ps5-carousel" class="carousel" tabindex="0">
+          <div class="carousel-track" id="carousel-track">
+            <article class="genre-card pos-0 is-active" data-genre="fake" data-index="0" tabindex="0"><span class="gc-num">01</span><div class="gc-logo" aria-hidden="true"><svg><use href="#logo-fake"/></svg></div><div class="gc-cover"><img src="img/covers/fake.webp" alt="" onerror="this.style.display='none'"></div><div class="gc-body"><span class="gc-kicker">ЖАНР 01</span><h3 class="gc-title">Правда или Миф</h3><p class="gc-tag">Отличи правду от вымысла</p><div class="gc-meta"><span class="chip">5 режимов</span><span class="chip">вопросы</span></div></div><div class="gc-cta"><span>ОТКРЫТЬ</span><svg><use href="#i-chev-r"/></svg></div><div class="gc-glow"></div></article>
+            <article class="genre-card pos-1" data-genre="sport" data-index="1" tabindex="0"><span class="gc-num">02</span><div class="gc-logo" aria-hidden="true"><svg><use href="#logo-sport"/></svg></div><div class="gc-cover"><img src="img/covers/sport.webp" alt="" onerror="this.style.display='none'"></div><div class="gc-body"><span class="gc-kicker">ЖАНР 02</span><h3 class="gc-title">Спорт: Футбол и Хоккей</h3><p class="gc-tag">Знаешь состав? Докажи на льду и поле</p><div class="gc-meta"><span class="chip">4 РЕЖИМА</span><span class="chip">вопросы</span></div></div><div class="gc-cta"><span>ОТКРЫТЬ</span><svg><use href="#i-chev-r"/></svg></div><div class="gc-glow"></div></article>
+            <article class="genre-card pos-2" data-genre="cinema" data-index="2" tabindex="0"><span class="gc-num">03</span><div class="gc-logo" aria-hidden="true"><svg><use href="#logo-cinema"/></svg></div><div class="gc-cover"><img src="img/covers/cinema.webp" alt="" onerror="this.style.display='none'"></div><div class="gc-body"><span class="gc-kicker">ЖАНР 03</span><h3 class="gc-title">Кино и Сериалы</h3><p class="gc-tag">Кадры, цитаты и вечная классика</p><div class="gc-meta"><span class="chip">2 режима</span><span class="chip">вопросы</span></div></div><div class="gc-cta"><span>ОТКРЫТЬ</span><svg><use href="#i-chev-r"/></svg></div><div class="gc-glow"></div></article>
+            <article class="genre-card pos-3" data-genre="anime" data-index="3" tabindex="0"><span class="gc-num">04</span><div class="gc-logo" aria-hidden="true"><svg><use href="#logo-anime"/></svg></div><div class="gc-cover"><img src="img/covers/anime.webp" alt="" onerror="this.style.display='none'"></div><div class="gc-body"><span class="gc-kicker">ЖАНР 04</span><h3 class="gc-title">Аниме</h3><p class="gc-tag">Эмодзи, цитаты и аниме-викторина</p><div class="gc-meta"><span class="chip">3 режима</span><span class="chip">вопросы</span></div></div><div class="gc-cta"><span>ОТКРЫТЬ</span><svg><use href="#i-chev-r"/></svg></div><div class="gc-glow"></div></article>
+            <article class="genre-card pos-n2" data-genre="games" data-index="4" tabindex="0"><span class="gc-num">05</span><div class="gc-logo" aria-hidden="true"><svg><use href="#logo-games"/></svg></div><div class="gc-cover"><img src="img/covers/games.webp" alt="" onerror="this.style.display='none'"></div><div class="gc-body"><span class="gc-kicker">ЖАНР 05</span><h3 class="gc-title">Видеоигры</h3><p class="gc-tag">Эмодзи, цитаты и игровая викторина</p><div class="gc-meta"><span class="chip">3 режима</span><span class="chip">вопросы</span></div></div><div class="gc-cta"><span>ОТКРЫТЬ</span><svg><use href="#i-chev-r"/></svg></div><div class="gc-glow"></div></article>
+            <article class="genre-card pos-n1" data-genre="history" data-index="5" tabindex="0"><span class="gc-num">06</span><div class="gc-logo" aria-hidden="true"><svg><use href="#logo-history"/></svg></div><div class="gc-cover"><img src="img/covers/history.webp" alt="" onerror="this.style.display='none'"></div><div class="gc-body"><span class="gc-kicker">ЖАНР 06</span><h3 class="gc-title">Мир и История</h3><p class="gc-tag">Даты, личности и империи</p><div class="gc-meta"><span class="chip">2 режима</span><span class="chip">вопросы</span></div></div><div class="gc-cta"><span>ОТКРЫТЬ</span><svg><use href="#i-chev-r"/></svg></div><div class="gc-glow"></div></article>
+          </div>
+        </div>
+        <button id="carousel-next" class="glass-pill icon-only car-arrow" type="button"><svg><use href="#i-chev-r"/></svg></button>
+      </div>
+      <div id="carousel-dots" class="dots"><button class="dot is-active" data-index="0" type="button"></button><button class="dot" data-index="1" type="button"></button><button class="dot" data-index="2" type="button"></button><button class="dot" data-index="3" type="button"></button><button class="dot" data-index="4" type="button"></button><button class="dot" data-index="5" type="button"></button></div>
+      <section id="mode-panel" class="glass-card mode-panel">
+        <header class="mp-head"><div class="mp-title-wrap"><span class="mp-kicker">РЕЖИМЫ ЖАНРА <i>///</i></span><h3 id="mode-genre-title">Правда или Миф</h3></div><p id="mode-genre-desc" class="mp-desc"></p></header>
+        <div id="mode-grid" class="mode-grid"></div>
+        <div class="mp-bottom">
+          <div class="diff-block"><span class="mp-label">СЛОЖНОСТЬ</span><div id="difficulty-row" class="diff-row"><button class="diff-pill is-selected" data-diff="easy" type="button"><svg class="dp-ico"><use href="#i-sparkle"/></svg><span class="dp-text"><b>Новичок</b><small>×1 RP</small></span></button><button class="diff-pill" data-diff="mid" type="button"><svg class="dp-ico"><use href="#i-bolt"/></svg><span class="dp-text"><b>Опытный</b><small>×1.5 RP</small></span></button><button class="diff-pill" data-diff="hard" type="button"><svg class="dp-ico"><use href="#i-crown"/></svg><span class="dp-text"><b>Гений</b><small>×2 RP</small></span></button><button class="diff-pill is-hidden" data-diff="marathon" type="button"><svg class="dp-ico"><use href="#i-globe"/></svg><span class="dp-text"><b>Марафон</b><small>195 флагов</small></span></button></div></div>
+          <button id="btn-play" class="glass-pill is-primary play-cta" type="button"><svg class="pc-ico"><use href="#i-play"/></svg><span class="pc-text"><b>НАЧАТЬ РАУНД</b><small id="play-meta">10 вопросов</small></span><svg class="pc-chev"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </section>
+    </section>
+    <section id="screen-game" class="screen">
+      <div class="game-wrap">
+        <div class="game-hud glass-pill">
+          <button id="btn-game-back" class="hud-btn" type="button"><svg><use href="#i-back"/></svg><span>ВЫЙТИ</span></button>
+          <div class="hud-mid"><span id="q-counter" class="q-counter"><b>1</b>/10</span><span id="q-difficulty" class="diff-tag" data-diff="easy">НОВИЧОК</span><span id="q-mode-name" class="mode-tag">ФЛАГИ</span></div>
+          <div class="hud-right">
+            <div id="game-energy" class="energy energy-mini"><span class="energy-cell is-full"><svg class="ec-bolt"><use href="#i-bolt"/></svg></span><span class="energy-cell is-full"><svg class="ec-bolt"><use href="#i-bolt"/></svg></span><span class="energy-cell is-full"><svg class="ec-bolt"><use href="#i-bolt"/></svg></span></div>
+            <div id="streak-chip" class="streak-chip is-hidden"><svg><use href="#i-fire"/></svg><b id="streak-value">×3</b></div>
+          </div>
+        </div>
+        <div class="q-progress" id="q-progress"></div>
+        <div class="q-timer" id="q-timer"><i id="q-timer-fill" style="--p:100%"></i></div>
+        <article id="q-card" class="glass-card q-card">
+          <div id="q-visual" class="q-visual" data-kind="single">
+            <div class="visual-single" id="visual-single"><div class="media-frame" id="q-media"></div></div>
+            <div class="visual-versus" id="visual-versus">
+              <figure class="vs-pane" id="vs-pane-a"><div class="vs-media" id="vs-media-a"></div><figcaption>ВАРИАНТ А</figcaption></figure>
+              <span class="vs-badge">VS</span>
+              <figure class="vs-pane" id="vs-pane-b"><div class="vs-media" id="vs-media-b"></div><figcaption>ВАРИАНТ Б</figcaption></figure>
+            </div>
+          </div>
+          <h2 id="q-text" class="q-text"></h2>
+          <div id="answers" class="answers" data-layout="quad"></div>
+          <div id="q-feedback" class="q-feedback is-hidden" role="status"><span class="fb-ico"><svg class="fb-ok"><use href="#i-check"/></svg><svg class="fb-no"><use href="#i-x"/></svg></span><div class="fb-body"><b id="fb-title">Верно!</b><p id="fb-text"></p></div></div>
+          <button id="btn-next" class="glass-pill is-primary next-btn is-hidden" type="button"><span>ДАЛЬШЕ</span><svg><use href="#i-chev-r"/></svg></button>
+        </article>
+        <p class="game-hint">Клавиши <kbd>1</kbd>–<kbd>4</kbd> — ответ • <kbd>Enter</kbd> — дальше</p>
+      </div>
+      <template id="tpl-answer"><button class="answer-btn" type="button"><span class="a-key">1</span><span class="a-label"></span><span class="a-state"><svg class="a-ok"><use href="#i-check"/></svg><svg class="a-no"><use href="#i-x"/></svg></span></button></template>
+    </section>
+  </main>
+  <div class="modal" id="modal-settings" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-scrim" data-close></div>
+    <div class="modal-card glass-card">
+      <header class="modal-head"><h3 id="settings-title">НАСТРОЙКИ</h3><button class="glass-pill icon-only modal-x" data-close type="button"><svg><use href="#i-x"/></svg></button></header>
+      <div class="modal-body">
+        <div class="set-row"><div class="set-label"><svg><use href="#i-sound"/></svg><b>Музыка</b><span class="set-val" id="vol-music-val">15%</span></div><input type="range" id="vol-music" class="glass-range" min="0" max="100" value="15" style="--val:15%"></div>
+        <div class="set-row"><div class="set-label"><svg><use href="#i-bolt"/></svg><b>Звук клавиш</b><span class="set-val" id="vol-sfx-val">80%</span></div><input type="range" id="vol-sfx" class="glass-range" min="0" max="100" value="80" style="--val:80%"></div>
+        <div class="set-row lang-row"><div class="set-label"><svg><use href="#i-globe"/></svg><b>Язык</b></div><div class="seg" id="lang-toggle"><button class="seg-btn is-active" data-lang="ru" type="button">RU</button><button class="seg-btn" data-lang="en" type="button">EN</button></div></div>
+        <button id="btn-reset" class="ghost-danger" type="button"><svg><use href="#i-refresh"/></svg><span>Сбросить прогресс</span></button>
+        <p class="set-note">Прогресс, ранг и достижения хранятся в этом браузере.</p>
+      </div>
+    </div>
+  </div>
+  <div class="modal modal-wide" id="modal-profile" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-scrim" data-close></div>
+    <div class="modal-card glass-card">
+      <header class="modal-head"><h3 id="profile-title">ПРОФИЛЬ И РЕЙТИНГ</h3><button class="glass-pill icon-only modal-x" data-close type="button"><svg><use href="#i-x"/></svg></button></header>
+      <div class="tabs" id="profile-tabs"><button class="tab is-active" data-tab="stats" type="button"><svg><use href="#i-chart"/></svg><span>Статистика и Ранг</span></button><button class="tab" data-tab="achv" type="button"><svg><use href="#i-medal"/></svg><span>Достижения</span></button><button class="tab" data-tab="leaders" type="button"><svg><use href="#i-crown"/></svg><span>Таблица лидеров</span></button></div>
+      <div class="modal-body">
+        <div class="tab-panel is-active" id="tab-stats"><div class="rank-hero"><div class="rank-emblem"><svg class="re-shield"><use href="#i-shield"/></svg><svg class="re-crown"><use href="#i-crown"/></svg></div><div class="rank-hero-meta"><b class="rh-name">Новичок I</b><span class="rh-rp"><b>0</b> RP</span><div class="rank-bar rank-bar-lg"><i style="--p:0%"></i></div><small class="rh-next"></small></div></div><div class="stat-grid"><div class="stat-cell glass-card"><svg><use href="#i-play"/></svg><b>0</b><span>раундов</span></div><div class="stat-cell glass-card"><svg><use href="#i-target"/></svg><b>0%</b><span>точность</span></div><div class="stat-cell glass-card"><svg><use href="#i-fire"/></svg><b>×0</b><span>лучшая серия</span></div><div class="stat-cell glass-card"><svg><use href="#i-sparkle"/></svg><b>—</b><span>любимый жанр</span></div></div><span class="mp-label">ПОСЛЕДНИЕ РАУНДЫ</span><div class="recent-list"></div></div>
+        <div class="tab-panel" id="tab-achv"><div class="achv-head"><span class="mp-label">ПОЛУЧЕНО <b id="achv-count">0 / 11</b></span><div class="rank-bar rank-bar-lg achv-total"><i style="--p:0%"></i></div></div><div class="achv-grid" id="achv-grid"></div></div>
+        <div class="tab-panel" id="tab-leaders"><span class="mp-label">ЛИГА СЕЗОНА <i>///</i> ТОП ИГРОКОВ ПО RP</span><div class="lb-list"></div><p class="set-note">Таблица обновляется после каждого раунда.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="modal-revive" role="dialog" aria-modal="true" aria-hidden="true"><div class="modal-scrim"></div><div class="modal-card glass-card modal-center"><div class="revive-ico"><svg><use href="#i-battery"/></svg></div><h3 id="revive-title">ЗАРЯД НА НУЛЕ</h3><p class="revive-text" id="revive-desc">Заряды закончились. Подожди 30 секунд для бесплатного восстановления или возьми заряд сразу</p><div class="revive-timer-box" id="revive-timer-box"><div class="rt-head"><span id="rt-label">Бесплатный заряд</span><b id="rt-clock">0:30</b></div><div class="rt-bar"><i id="rt-fill" style="--p:0%"></i></div></div><button id="btn-revive-ad" class="glass-pill is-primary revive-btn" type="button"><svg><use href="#i-ad"/></svg><span class="pc-text"><b id="revive-ad-title">ПОЛУЧИТЬ СРАЗУ (+1 ЗАРЯД)</b><small id="revive-ad-sub">за просмотр рекламы</small></span></button><button id="btn-revive-exit" class="glass-pill revive-btn" type="button"><svg><use href="#i-home"/></svg><span id="revive-exit-label">ВЫЙТИ В МЕНЮ</span></button></div></div>
+  <div class="modal" id="modal-result" role="dialog" aria-modal="true" aria-hidden="true"><div class="modal-scrim" data-close></div><div class="modal-card glass-card modal-center result-card"><div class="result-hero"><svg class="result-ring" viewBox="0 0 160 160"><circle class="rr-bg" cx="80" cy="80" r="66"/><circle class="rr-fill" id="result-ring" cx="80" cy="80" r="66" style="--p:0"/></svg><div class="result-score"><b id="result-score">0</b><span>/10</span></div></div><h3 id="result-title">МОЩНО!</h3><p class="result-sub" id="result-sub"></p><div class="result-chips"><span class="chip chip-rp" id="result-rp"><svg><use href="#i-bolt"/></svg>+0 RP</span><span class="chip chip-energy is-hidden" id="result-energy"><svg><use href="#i-bolt"/></svg>+1 заряд за победу</span><span class="chip" id="result-acc"><svg><use href="#i-target"/></svg>0% точность</span><span class="chip" id="result-streak"><svg><use href="#i-fire"/></svg>×0 серия</span></div><div class="result-rank"><div class="rank-bar rank-bar-lg"><i id="result-rank-fill" style="--p:0%"></i></div><small></small></div><div id="duel-compare" class="duel-compare is-hidden"><span class="mp-label">ДУЭЛЬ <i>///</i></span><div class="duel-row"><span class="duel-name">ТЫ</span><div class="duel-bar"><i style="--p:0%"></i></div><b class="duel-score">0/10</b></div><div class="duel-row is-rival"><span class="duel-name">RIVAL</span><div class="duel-bar"><i style="--p:0%"></i></div><b class="duel-score">0/10</b></div><b class="duel-verdict" id="duel-verdict">ТЫ ПОБЕДИЛ!</b></div><div class="result-actions"><button id="btn-again" class="glass-pill is-primary" type="button"><svg><use href="#i-refresh"/></svg><span>ЕЩЁ РАУНД</span></button><button id="btn-result-menu" class="glass-pill" type="button"><svg><use href="#i-home"/></svg><span>В МЕНЮ</span></button></div></div></div>
+  <aside id="steam-toast" class="steam-toast" role="status"><div class="st-ico"><svg><use href="#i-medal"/></svg></div><div class="st-text"><span>ДОСТИЖЕНИЕ ПОЛУЧЕНО</span><b id="steam-toast-name"></b><small id="steam-toast-rarity"></small></div><div class="st-shine"></div></aside>
+  <div id="toast" class="toast" role="status"><svg><use href="#i-check"/></svg><span id="toast-text"></span></div>
+  <div id="ad-overlay" class="ad-overlay" aria-hidden="true"><div class="ad-card glass-card"><span class="ad-tag">РЕКЛАМА • ПАРТНЁР ПЛОЩАДКИ</span><div class="ad-stage"><svg class="ad-play"><use href="#i-ad"/></svg><div class="ad-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="ad-count-row"><b id="ad-count">5</b><span>сек до награды</span></div><div class="ad-bar"><i id="ad-bar-fill"></i></div><p class="ad-reward"><svg><use href="#i-bolt"/></svg>Награда: <b>+1 заряд</b></p></div></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <script src="audio.js"></script><script src="questions.js"></script>
+  <script src="cinema_patch.js?v=1"></script>
+  <script src="cinema_frames.js?v=4"></script>
+  <script src="history_patch.js?v=1"></script>
+  <script src="games_patch.js?v=4"></script>
+  <script src="anime_patch.js?v=3"></script>
+  <script src="sport_cleanup.js?v=1"></script>
+  <script src="footballers_patch.js"></script>
+  <script src="hockey_patch.js?v=1"></script>
+  <script src="aireal_patch.js"></script>
+  <script src="logos_patch.js"></script><script src="flags_patch.js"></script>
+  <script src="myth_patch.js"></script>
+  <script src="clubs_patch.js?v=4"></script>
+  <script src="sportquiz_patch.js?v=1"></script>
+  <script src="stadiums_patch.js?v=1"></script>
+  <script src="app.js?v=5"></script>
+  <script src="myth_ui.js"></script>
+  <script src="logos_ui.js"></script>
+  <script src="aireal_ui.js"></script>
+  <script src="footballers_ui.js"></script>
+  <script src="hockey_ui.js?v=1"></script>
+  <script src="clubs_ui.js?v=8"></script>
+  <script src="sportquiz_ui.js?v=1"></script>
+  <script src="stadiums_ui.js?v=1"></script>
+  <script src="profile_patch.js"></script>
+  <script src="energy_patch.js?v=6"></script>
+  <script src="ads.js?v=1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
